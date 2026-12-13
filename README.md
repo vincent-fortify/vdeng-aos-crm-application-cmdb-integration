@@ -1,0 +1,28 @@
+# AOS CRM Application (Fortify to UCMDB integration demo)
+
+Small Java 17 / Maven service used to demonstrate OpenText Fortify on Demand results flowing into OpenText UCMDB.
+
+- **FoD application:** `AOS CRM Application` (release `main`)
+- **UCMDB CI:** AOS CRM Application (`46c72ab003733a94b02e0babe1c7727b`, `business_application`)
+- **Expected result:** a handful of Medium and Low findings only, so the CI is set to `Not Vulnerable`
+
+The code deliberately contains minor code-quality issues (string comparison with `==`, broad catch, `printStackTrace`, console output, unused field, possible null dereference) and has no third-party runtime dependencies, so SCA stays clean.
+
+## Pipeline
+
+`.github/workflows/fortify-ucmdb.yml` runs on every push to `main`:
+
+1. Fortify on Demand SAST + SCA scan (fortify/github-action@v3)
+2. `fcli fod release get` reads the release's Critical/High/Medium/Low counts and policy verdict
+3. `.github/scripts/update-ucmdb.sh` authenticates to the UCMDB REST API and writes `vulnerability_details` and `vulnerability_status` onto the CI
+
+Status is `Vulnerable` when there are any Critical or High issues, otherwise `Not Vulnerable`.
+
+Required secrets (org or repo): `FOD_TENANT`, `FOD_USER`, `FOD_PAT`, `UCMDB_USER`, `UCMDB_PASSWORD`.
+
+## Build
+
+```
+mvn package
+java -jar target/aos-crm-application-1.0.0.jar
+```

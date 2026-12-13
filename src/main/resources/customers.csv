@@ -1,0 +1,6 @@
+# id,name,email,tier
+C001,Acme Pty Ltd,accounts@acme.example,GOLD
+C002,Harbour Logistics,ops@harbour.example,SILVER
+C003,Southern Cross Retail,hello@southerncross.example,BRONZE
+C004,Blue Mountains Health,admin@bluemtns.example,GOLD
+C005,Tasman Energy,info@tasman.example,SILVER
