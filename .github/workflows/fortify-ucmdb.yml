@@ -99,4 +99,9 @@ jobs:
           UCMDB_STATUS_CLEAN: ${{ vars.UCMDB_STATUS_CLEAN || 'Not Vulnerable' }}
           UCMDB_USER: ${{ secrets.UCMDB_USER }}
           UCMDB_PASSWORD: ${{ secrets.UCMDB_PASSWORD }}
-        run: bash .github/scripts/update-ucmdb.sh
+        run: |
+          if [ -z "$UCMDB_USER" ] || [ -z "$UCMDB_PASSWORD" ]; then
+            echo "::warning title=UCMDB not updated::UCMDB_USER / UCMDB_PASSWORD secrets are not available to this repo, so the CMDB CI was not updated."
+            exit 1
+          fi
+          bash .github/scripts/update-ucmdb.sh || { echo "::warning title=UCMDB not updated::The CMDB update failed, see this step's log. The scan itself succeeded."; exit 1; }
