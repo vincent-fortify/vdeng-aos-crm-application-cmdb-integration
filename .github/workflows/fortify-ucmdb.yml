@@ -7,6 +7,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   Fortify-AST-Scan:
     runs-on: ubuntu-latest
@@ -36,6 +40,25 @@ jobs:
       # Pre-fetch Maven dependencies and plugins with retries, so the Fortify
       # packaging step works from the local cache and isn't hit by Maven Central
       # rate limiting (HTTP 429) on shared GitHub runners.
+      # Maven Central rate-limits shared GitHub runners (HTTP 429). Resolve through
+      # Google's public mirror of Maven Central instead; the Fortify packaging step
+      # picks this up from ~/.m2/settings.xml as well.
+      - name: Use Maven Central mirror
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'XML'
+          <settings>
+            <mirrors>
+              <mirror>
+                <id>google-maven-central</id>
+                <name>Google mirror of Maven Central</name>
+                <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+                <mirrorOf>central</mirrorOf>
+              </mirror>
+            </mirrors>
+          </settings>
+          XML
+
       - name: Pre-fetch Maven dependencies
         run: |
           for i in 1 2 3 4; do
