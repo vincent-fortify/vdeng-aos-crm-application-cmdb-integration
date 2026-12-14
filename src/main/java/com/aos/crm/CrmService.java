@@ -31,7 +31,6 @@ public class CrmService {
                 loaded++;
             }
         } catch (Exception e) {
-            // Intentional low-severity findings: overly broad catch and printStackTrace
             e.printStackTrace();
         }
         return loaded;
@@ -39,7 +38,6 @@ public class CrmService {
 
     public String upgradeTier(String customerId, String newTier) {
         Customer customer = repository.findById(customerId);
-        // Intentional low-severity finding: possible null dereference
         customer.setTier(newTier);
         return customer.getTier();
     }

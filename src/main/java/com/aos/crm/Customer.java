@@ -26,7 +26,6 @@ public class Customer {
     public void setTier(String tier) { this.tier = tier; }
 
     public boolean isGold() {
-        // Intentional low-severity finding: string compared with ==
         return tier == "GOLD";
     }
 

@@ -10,7 +10,6 @@ public class CustomerRepository {
 
     private final Map<String, Customer> store = new ConcurrentHashMap<>();
 
-    // Intentional low-severity finding: unused private field
     private int legacyCounter;
 
     public void save(Customer customer) {

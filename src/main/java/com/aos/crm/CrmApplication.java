@@ -11,8 +11,6 @@ public class CrmApplication {
         CrmService service = new CrmService(repository);
 
         int loaded = service.loadSeedData("customers.csv");
-
-        // Intentional low-severity finding: use of System output stream instead of a logger
         System.out.println("AOS CRM loaded " + loaded + " customers");
         System.out.println("Gold customers: " + service.countGold());
 
