@@ -2,7 +2,7 @@
 
 Small Java 17 / Maven service used to demonstrate OpenText Fortify on Demand results flowing into OpenText UCMDB.
 
-- **FoD application:** `AOS CRM Application` (release `main`)
+- **FoD application:** `vdeng-aos-crm-application-cmdb-integration` (release `main`)
 - **UCMDB CI:** AOS CRM Application (`46c72ab003733a94b02e0babe1c7727b`, `business_application`)
 - **Expected result:** a handful of Medium and Low findings only, so the CI is set to `Not Vulnerable`
 

@@ -17,7 +17,7 @@ jobs:
 
     env:
       FOD_URL: https://ams.fortify.com                 # Not sensitive, never a secret
-      FOD_RELEASE: ${{ vars.FOD_RELEASE || 'AOS CRM Application:main' }}   # FoD app:release, named to match the CMDB CI
+      FOD_RELEASE: ${{ vars.FOD_RELEASE || format('{0}:{1}', github.event.repository.name, github.event.repository.default_branch) }}   # FoD app:release = <repo-name>:main
       # Target CMDB CI: AOS CRM Application
       UCMDB_CI_ID: ${{ vars.UCMDB_CI_ID || '46c72ab003733a94b02e0babe1c7727b' }}
       UCMDB_CI_TYPE: ${{ vars.UCMDB_CI_TYPE || 'business_application' }}
@@ -32,6 +32,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
           cache: 'maven'
+
+      # Pre-fetch Maven dependencies and plugins with retries, so the Fortify
+      # packaging step works from the local cache and isn't hit by Maven Central
+      # rate limiting (HTTP 429) on shared GitHub runners.
+      - name: Pre-fetch Maven dependencies
+        run: |
+          for i in 1 2 3 4; do
+            mvn -B -q -Daether.connector.http.retryHandler.count=6 dependency:go-offline dependency:resolve-plugins && exit 0
+            echo "Maven pre-fetch attempt $i failed, retrying in $((i*30))s"; sleep $((i*30))
+          done
+          echo "::warning::Maven pre-fetch did not fully complete; continuing"
 
       - name: Run Fortify Scan
         uses: fortify/github-action@v3
