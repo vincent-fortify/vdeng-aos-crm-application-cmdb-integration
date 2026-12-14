@@ -11,6 +11,9 @@ import java.util.Random;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
+import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
+
 /** Admin utilities for exporting and searching customers. */
 public class CrmAdminTools {
 
@@ -24,11 +27,11 @@ public class CrmAdminTools {
 
     /** Exports customers to a CSV file named by the operator. */
     public File exportCustomers(String fileName) throws IOException {
-        File out = new File("exports", fileName);
+        File out = new File("exports", FilenameUtils.getName(fileName));
         out.getParentFile().mkdirs();
         try (FileWriter writer = new FileWriter(out, StandardCharsets.UTF_8)) {
             for (Customer c : repository.findAll()) {
-                writer.write(c.getId() + "," + c.getName() + "," + c.getTier() + "," + checksum(c) + "\n");
+                writer.write(c.getId() + "," + StringUtils.normalizeSpace(c.getName()) + "," + c.getTier() + "," + checksum(c) + "\n");
             }
         }
         LOG.info("Exported customers to " + fileName);
