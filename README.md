@@ -6,7 +6,7 @@ Small Java 17 / Maven service used to demonstrate OpenText Fortify on Demand res
 - **UCMDB CI:** AOS CRM Application (`46c72ab003733a94b02e0babe1c7727b`, `business_application`)
 - **Expected result:** a handful of Medium and Low findings only, so the CI is set to `Not Vulnerable`
 
-The code deliberately contains minor code-quality issues (string comparison with `==`, broad catch, `printStackTrace`, console output, unused field, possible null dereference) and has no third-party runtime dependencies, so SCA stays clean.
+`CrmAdminTools` deliberately contains low-impact security weaknesses fed only from the operator's command line (path manipulation, log forging, MD5 checksum, regex from input, `java.util.Random` correlation ID). There are no third-party runtime dependencies, so SCA stays clean.
 
 ## Pipeline
 

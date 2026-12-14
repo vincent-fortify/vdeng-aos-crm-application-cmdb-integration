@@ -19,5 +19,20 @@ public class CrmApplication {
         for (Customer c : repository.findByTier("SILVER")) {
             System.out.println("Silver: " + c);
         }
+
+        // Optional admin commands: export <file> | search <regex>
+        if (args.length == 2) {
+            CrmAdminTools tools = new CrmAdminTools(repository);
+            String runId = CrmAdminTools.correlationId();
+            try {
+                if ("export".equals(args[0])) {
+                    System.out.println("[" + runId + "] Wrote " + tools.exportCustomers(args[1]));
+                } else if ("search".equals(args[0])) {
+                    System.out.println("[" + runId + "] Matches: " + tools.searchByPattern(args[1]));
+                }
+            } catch (java.io.IOException e) {
+                System.err.println("[" + runId + "] Admin command failed: " + e.getMessage());
+            }
+        }
     }
 }
